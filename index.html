@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="gu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7f1d1d" />
+    <meta name="description" content="A privacy-first women safety companion." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Suraksha | Safety Companion</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <div><p class="eyebrow">તમારી સલામતી, તમારી સાથે</p><h1>સુરક્ષા</h1></div>
+        <button class="ghost" id="languageBtn" type="button">ગુજરાતી / EN</button>
+      </header>
+
+      <section class="hero-card">
+        <p id="locationStatus">તમારું સ્થાન મેળવવા માટે નીચેનો બટન દબાવો.</p>
+        <button class="location-button" id="locateBtn" type="button">📍 મારું સ્થાન બતાવો</button>
+      </section>
+
+      <section class="sos-card" aria-label="Emergency SOS">
+        <p class="eyebrow light">EMERGENCY</p>
+        <h2>તાત્કાલિક મદદ જોઈએ?</h2>
+        <button class="sos-button" id="sosBtn" type="button">SOS</button>
+        <p>SOS દબાવતાં સીધી ફોનની Messages appમાં SMS તૈયાર થશે.</p>
+        <div class="quick-actions">
+          <a class="call-button" href="tel:112">📞 112 પર Call</a>
+          <button class="call-button" id="whatsappBtn" type="button">WhatsApp (Internet)</button>
+          <button class="secondary-button" id="fakeCallBtn" type="button">☎ Fake Call</button>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-title"><div><p class="eyebrow">MAP</p><h2>Safe-zone alert</h2></div><span id="zoneBadge">સ્થાન જરૂરી</span></div>
+        <div id="map" aria-label="Safety map"></div>
+        <p class="muted">લાલ વર્તુળો demo caution zones છે. તમે તમારી આસપાસના સ્થળો ઉમેરો.</p>
+        <form id="zoneForm" class="compact-form">
+          <input id="zoneName" required maxlength="40" placeholder="જગ્યાનું નામ" />
+          <input id="zoneRadius" type="number" min="50" max="2000" value="500" placeholder="Radius (m)" />
+          <button type="submit">હાલનું સ્થાન zone તરીકે ઉમેરો</button>
+        </form>
+      </section>
+
+      <section class="section-card">
+        <div class="section-title"><div><p class="eyebrow">TRUSTED PEOPLE</p><h2>Safety contacts</h2></div></div>
+        <form id="contactForm" class="contact-form">
+          <input id="contactName" required maxlength="30" placeholder="નામ" />
+          <input id="contactPhone" required inputmode="tel" maxlength="16" placeholder="મોબાઇલ નંબર (+91...)" />
+          <button type="submit">Add</button>
+        </form>
+        <div id="contactsList" class="contacts-list"></div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-title"><div><p class="eyebrow">LIVE SHARING</p><h2>Live location</h2></div><span id="liveBadge">બંધ</span></div>
+        <p class="muted">માત્ર તમારી મંજૂરીથી location share થશે. Stop દબાવતા sharing બંધ થશે.</p>
+        <div class="live-actions">
+          <button class="primary-button" id="startLiveBtn" type="button">Live share શરૂ કરો</button>
+          <button class="secondary-button" id="stopLiveBtn" type="button" disabled>બંધ કરો</button>
+        </div>
+        <div id="shareBox" class="share-box hidden">
+          <p>આ private link વિશ્વસનીય વ્યક્તિને મોકલો:</p>
+          <input id="shareLink" readonly aria-label="Live tracking link" />
+          <button class="primary-button" id="copyLinkBtn" type="button">Link Copy</button>
+        </div>
+        <p id="firebaseNote" class="warning-note">Cross-phone live sharing ચાલુ કરવા READMEમાં Firebase setup કરો.</p>
+      </section>
+
+      <section class="tips"><h2>ઝડપી Safety Tips</h2><p>ફોન charge રાખો • અજાણ્યા સ્થળે live sharing ચાલુ કરો • ખતરાનો અહેસાસ થાય તો તરત 112 પર call કરો.</p></section>
+    </main>
+
+    <dialog id="fakeCallDialog"><div class="call-screen"><p>Incoming call</p><h2>Mom ❤️</h2><p>00:00</p><button id="closeCallBtn" class="sos-button" type="button">End call</button></div></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
